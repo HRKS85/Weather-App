@@ -1,0 +1,30 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css" type="text/css">
+    <title>Weater Page</title>
+</head>
+
+<body>
+    <br>
+    <br>
+    <h1>My Weater Page</h1>
+
+    <br>
+        
+    <div class="widget">
+        <input type="search" id="myInput" placeholder="Search city here...">
+        <button onclick="fetchWeather()">Search</button><br>
+        <br><div id="clock">Loading time...</div>        
+        <div class="weather-icon" id="weatherIcon">☀️</div>
+        <div class="temp" id="temperatureDisplay">25°C</div>
+        <div id="weatherDesc">Sunny</div><br>
+        <button onclick="toggleTemp()" style="margin-top: 15px;">Convert to °F</button>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

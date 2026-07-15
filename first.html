@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <style>
+        
+    </style>
+</head>
+<body>
+
+<div class="widget">
+    <div class="search-box">
+        <input type="text" id="cityInput" placeholder="Enter city name...">
+        <button onclick="fetchWeather()">Search</button>
+    </div>
+    <div class="error" id="errorMsg">City not found. Showing default!</div>
+    
+    <div class="time" id="currentTime">Loading time...</div>
+    <div class="weather-icon" id="weatherIcon">☀️</div>
+    <div class="temp" id="temperatureDisplay">25°C</div>
+    <div id="weatherDesc">Sunny</div>
+    <button onclick="toggleTemp()" style="margin-top: 15px;">Convert to °F</button>
+</div>
+
+ <script>
+    // 1. Fake Weather Database
+    const weatherDatabase = {
+        "mumbai": { temp: 32, desc: "Sunny", icon: "☀️" },
+        "delhi": { temp: 38, desc: "Hot & Dry", icon: "🔥" },
+        "london": { temp: 15, desc: "Rainy", icon: "🌧️" },
+        "tokyo": { temp: 22, desc: "Cloudy", icon: "☁️" }
+    };
+
+    let currentTempC = 25; // Store in Celsius
+    let isCelsius = true;
+
+    // 2. Search Bar & Show Fake Weather Data / Change Icon
+    function fetchWeather() {
+        const city = document.getElementById('cityInput').value.toLowerCase().trim();
+        const errorMsg = document.getElementById('errorMsg');
+
+        if (weatherDatabase[city]) {
+            const data = weatherDatabase[city];
+            currentTempC = data.temp;
+            isCelsius = true;
+
+            document.getElementById('temperatureDisplay').textContent = `${currentTempC}°C`;
+            document.getElementById('weatherDesc').textContent = data.desc;
+            document.getElementById('weatherIcon').textContent = data.icon;
+            document.querySelector('button[onclick="toggleTemp()"]').textContent = "Convert to °F";
+            errorMsg.style.display = 'none';
+        } else {
+            errorMsg.style.display = 'block';
+        }
+    }
+
+    // 3. Temperature Converter
+    function toggleTemp() {
+        const display = document.getElementById('temperatureDisplay');
+        const btn = document.querySelector('button[onclick="toggleTemp()"]');
+        
+        if (isCelsius) {
+            const tempF = Math.round((currentTempC * 9/5) + 32);
+            display.textContent = `${tempF}°F`;
+            btn.textContent = "Convert to °C";
+            isCelsius = false;
+        } else {
+            display.textContent = `${currentTempC}°C`;
+            btn.textContent = "Convert to °F";
+            isCelsius = true;
+        }
+    }
+
+    // 4. Current Time in JS
+    function updateLiveTime() {
+        const now = new Date();
+        document.getElementById('currentTime').textContent = now.toLocaleTimeString();
+    }
+    // Update the time every second
+    setInterval(updateLiveTime, 1000);
+    updateLiveTime(); // Initial call
+</script>
+
+</body>
+</html>

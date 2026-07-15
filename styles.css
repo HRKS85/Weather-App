@@ -1,0 +1,61 @@
+h1 {
+    color: rgb(12, 175, 161);
+    text-align:center;
+}
+
+.widget {
+  display: grid;
+  place-items: center;
+}
+
+
+
+input[type=search] {
+  
+  padding: 12px;
+  margin: 8px 10px;
+  display: inline-block; 
+  border: 5px solid #eca409;
+  border-radius: 15px;
+  box-sizing: border-box;
+}
+
+button {
+  
+  background-color: #22b80f;
+  color: white;
+  padding: 14px;
+  margin: 8px 0;
+  border: 8px;
+  border-radius: 25px;
+  cursor: pointer;
+}
+
+.weather-icon {
+  padding: 12px;
+  margin: 8px 10px; 
+  font-size: 100px;
+  text-align:center; 
+}
+
+.clock { 
+  font-size: 1.1em; 
+  color: #666; 
+  padding: 12px;
+  margin: 8px 10px;
+  text-align:center;
+}
+
+.temp { 
+  padding: 12px;
+  margin: 8px 10px;
+  font-size: 2.5em; 
+  font-weight: bold;   
+}
+
+.weatherDesc { 
+  padding: 12px;
+  margin: 8px 10px;
+  font-size: 2.5em; 
+  font-weight: bold;   
+}
